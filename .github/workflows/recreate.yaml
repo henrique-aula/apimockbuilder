@@ -28,7 +28,7 @@ jobs:
         run: |
           NOME="apimockbuilder"
           VELHO="apimockbuilder-velho"
-          IMAGEM="ghcr.io/henriqf/apimockbuilder:latest"
+          IMAGEM="ghcr.io/henrique-aula/apimockbuilder:latest"
 
           docker rm -f "$VELHO" 2>/dev/null || true
           docker stop "$NOME" 2>/dev/null || true
