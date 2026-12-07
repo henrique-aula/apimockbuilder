@@ -3,6 +3,7 @@ package ops
 import (
 	"fmt"
 	"strings"
+	"math"
 )
 
 var ambiente map[string]Valor
@@ -92,7 +93,6 @@ func op_somar() {
 		return
 	}
 	panic("Operação malformada ... (soma com tipos diferentes/desconhecidos)")
-
 }
 func op_subtrair() {
 	a, b := pop_bin_op()
@@ -100,6 +100,16 @@ func op_subtrair() {
 	switch {
 	case a.tipo == token_numero && b.tipo == token_numero:
 		stack_add(token{a.valor.(float64) - b.valor.(float64), token_numero})
+		return
+	}
+	panic("Operação malformada ... (subtração com tipos diferentes/desconhecidos)")
+}
+func op_modulo() {
+	a, b := pop_bin_op()
+
+	switch {
+	case a.tipo == token_numero && b.tipo == token_numero:
+		stack_add(token{math.Mod(a.valor.(float64), b.valor.(float64)), token_numero})
 		return
 	}
 	panic("Operação malformada ... (subtração com tipos diferentes/desconhecidos)")
@@ -264,6 +274,7 @@ var operacoes = map[string]func(){
 	"/":  op_div,
 	"u-": op_umenos,
 	"=":  op_atribuir,
+	"%":  op_modulo,
 
 	"==": op_igual,
 	"!=": op_diff,
