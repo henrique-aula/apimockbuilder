@@ -26,7 +26,7 @@ PUT http://localhost:6767/config/proj/endpoint
 
     ["@minusculo req.params.termos", {
         "aceito": [
-            ["@resposta = 'legal voce é legal e incrivel'"],
+            ["@resposta = 'legal'"],
             ["@status = 200"]
         ]
     }],
@@ -57,10 +57,10 @@ PUT http://localhost:7000/config/proj/endpoint
     ["@resposta = 'metodo nao permitido!'"],
     ["@req.metodo", {
         "GET" : [
-            ["@resposta = 'se fode!'"]
+            ["@resposta = 'ok!'"]
         ],
         "POST" : [
-            ["@resposta = 'se fode MAIS AINDA!'"]
+            ["@resposta = 'pode ser tambem'"]
         ]
     }],
     ["resposta", {
