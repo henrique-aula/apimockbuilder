@@ -43,7 +43,7 @@ func get_token_precedence(t token) int {
 		return 0
 	case "+", "-":
 		return 1
-	case "*", "/":
+	case "*", "/", "%":
 		return 2
 	case "u-", "!", "maiusculo", "minusculo", "corte":
 		return 3
@@ -53,7 +53,7 @@ func get_token_precedence(t token) int {
 }
 func is_token_operator(r rune) bool {
 	switch r {
-	case '+', '-', '*', '/', '=', '>', '<', '!':
+	case '+', '-', '*', '/', '=', '>', '<', '!', '%':
 		return true
 	}
 	return false
@@ -176,7 +176,7 @@ func get_tokens(input string) ([]token, error) {
 					}
 				}
 				tokens = append(tokens, token{resultado, token_op})
-			case '+', '*', '/':
+			case '+', '*', '/', '%':
 				tokens = append(tokens, token{string(char), token_op})
 			case '=', '!', '>', '<':
 				if ler_proximo() == '=' {

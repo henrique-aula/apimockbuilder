@@ -18,6 +18,7 @@ func TestExecutar_operacao_simples_numeros(t *testing.T) {
 		{"10 / 10", float64(1)},
 		{"2 + 2 * 4", float64(10)},
 		{"(2 + 2) * 4", float64(16)},
+		{"(2 + 2) % 2", float64(0)},
 	}
 
 	for i := range casos {
