@@ -175,6 +175,7 @@ func TestExecutar_operacoes_strings(t *testing.T) {
 		{"maiusculo 'teste'", "TESTE"},
 		{"minusculo 'TESTE'", "teste"},
 		{"corte '  TESTE  '", "TESTE"},
+		{"tamanho 'teste'", float64(5)},
 
 		{"'coisa' contem 'isa'", float64(1)},
 		{"'coisa' contem 'lisa'", float64(0)},
