@@ -232,6 +232,15 @@ func op_corte() {
 	}
 	stack_add(token{strings.TrimSpace(a.valor.(string)), token_string})
 }
+func op_tamanho() {
+	a := pop_un_op()
+
+	if a.tipo != token_string {
+		panic("Operação malformada ... (tamanho suporta apenas strings)")
+	}
+	stack_add(token{float64(len(a.valor.(string))), token_numero})
+}
+
 func op_contem() {
 	a, b := pop_bin_op()
 	if a.tipo != token_string || b.tipo != token_string {
@@ -289,6 +298,7 @@ var operacoes = map[string]func(){
 	"contem":    op_contem,
 	"inicia":    op_inicia,
 	"finaliza":  op_finaliza,
+	"tamanho": op_tamanho,
 }
 
 //----------
