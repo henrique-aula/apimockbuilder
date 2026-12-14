@@ -45,7 +45,7 @@ func get_token_precedence(t token) int {
 		return 1
 	case "*", "/":
 		return 2
-	case "u-", "!", "maiusculo", "minusculo", "corte":
+	case "u-", "!", "maiusculo", "minusculo", "corte", "tamanho":
 		return 3
 	default:
 		return -67
@@ -60,7 +60,7 @@ func is_token_operator(r rune) bool {
 }
 func is_string_operator(s string) bool {
 	switch s {
-	case "contem", "inicia", "finaliza", "maiusculo", "minusculo", "corte":
+	case "contem", "inicia", "finaliza", "maiusculo", "minusculo", "corte", "tamanho":
 		return true
 	}
 	return false

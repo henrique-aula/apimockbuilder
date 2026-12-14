@@ -1,35 +1,41 @@
 
-GET http://localhost:7000/resposta
+
+GET http://localhost:6767/resposta?termos=aceito
 Content-Type: application/json
 
 [
-    ["@nome = 'case'", {
-        "case": [
-            ["resposta", {
-                "status": "200",
-                "headers": [
-                    ["Set-Cookie", "cookie1"],
-                    ["Set-Cookie", "cookie2"]
-                ],
-                "body": {
-                    "4" : "fdsa"
-                }
-            }]
+    ["@req.metodo != 'GET'", {
+        "s": [["resposta", {"status":"405"}]]
+    }],
+
+    ["@resposta = 'vai se lascar entao'"],
+    ["@status = 403"],
+
+    ["@minusculo req.params.termos", {
+        "aceito": [
+            ["@resposta = 'legal'"],
+            ["@status = 200"]
         ]
+    }],
+
+    ["resposta", {
+        "status": "@status",
+        "body"  : "@resposta"
     }]
 ]
 
-###
-
-GET http://localhost:6767/live/proj/endpoint
 
 ###
 
-GET http://localhost:6767/health
+GET http://localhost:7000/live/proj/endpoint
+
+###
+
+GET http://localhost:7000/health
 
 
 
 
 ###
 
-GET http://localhost:6767/metricas
+GET http://localhost:7000/metricas

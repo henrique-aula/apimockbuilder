@@ -1,6 +1,6 @@
 
 #criar o projeto
-POST http://localhost:6767/projeto/proj
+POST http://localhost:7000/projeto/proj
 ###
 
 #listar todos os projetos
@@ -9,12 +9,12 @@ GET  http://localhost:7000/lista
 
 
 #configurar um endpoint
-POST http://localhost:6767/config/proj/endpoint
+POST http://localhost:7000/config/proj/endpoint
 ###
 
 
 #atualizar um endpoint
-PUT http://localhost:6767/config/proj/endpoint
+PUT http://localhost:7000/config/proj/endpoint
 
 [
     ["@req.metodo != 'GET'", {
